@@ -1,0 +1,63 @@
+# math-research-skills
+
+面向数学与偏微分方程（PDE / 奇异摄动 / 动力系统）研究、论文写作、独立审查、教案编写与 Lean 4 形式化证明的可复用 Agent Skills 套件。
+
+所有工作流类 Skill 均遵循**提问式模型选择（Question-Driven Model Selection）**：**不预设固定模型、推理档位或审查轮数**，每次启动前均先向用户提问确认本次使用的模型、推理强度与轮次上限。
+
+---
+
+## 核心原则
+
+1. **提问式模型选取与角色解耦**：所有多角色/独立审核类 Skill（写作双环、论文复核、Lean 独立审核）均只定义角色槽位，不硬编码具体厂商或模型名，每次开工前由用户临时指定。
+2. **术语规范与反防质疑废话**：优先使用本领域通行标准术语（保留术语须有可核查前人文献出处）；无必要固定名称时直接说明数学对象、条件或操作，不自造词、不以生造词替换原词；删除仅用于防质疑而不推进论证的套话，保留实质数学边界。
+3. **公正客观、零伪造、防假独立**：不讨好用户、严禁伪造或篡改推导/引用/数据；前期参与方案与写作的会话不得冒充后置零剧透独立盲审人；原稿冻结并逐字节 SHA-256 核验。
+4. **全面脱敏与零本机绑定**：无硬编码本机路径、账号或私有服务，支持直接装入 Antigravity、Codex、Claude Code、OpenCode、Cursor 等兼容标准 `SKILL.md` 的 Agent 环境。
+
+---
+
+## 包含的 8 个独立可复用 Skill
+
+| Skill 目录 | 类型 | 核心用途 | 开工前必问确认项 |
+|---|---|---|---|
+| [`skills/research-spec-receipt-loop`](./skills/research-spec-receipt-loop/SKILL.md) | 论文写作 | **方案工程书（Spec）↔ 事前风险拆解与执行回执（Receipt）双环**：目标冻结后、初稿定稿前，对高代价路线分歧、承重前提或重实验执行两闸预审与单写手交接（含纯理论 / 混合计算双轨） | 角色 A / B 的模型与档位、往返上限 `L`、写权与停止条件 |
+| [`skills/math-paper-independent-review`](./skills/math-paper-independent-review/SKILL.md) | 论文审核 | **数学论文独立复核、先盲读再对读仲裁与终版封板（Phases 0–7）**：防污染零剧透盲审、4 档可执行修改指令单、Phase 6 `N` 轮盲审辩论循环、Phase 7 术语文献出处实证核查与防质疑句清零 | `M1–M7` 各阶段模型与档位、Phase 3 上限 `K`、Phase 6 总轮数 `N` 与提前收口规则 |
+| [`skills/lean-formalization-independent-audit`](./skills/lean-formalization-independent-audit/SKILL.md) | Lean 审核 | **Lean 4 形式化证明独立三门审核与方向核对**：零上下文只读、唯一 `/tmp` 隔离冷编译、`Meta.isDefEq` + 路径级 `BinderInfo` 锁、折行 `#print axioms` 标准三公理与独立消费探针 `Audit*.lean` | 轨道 A（代码三门）与轨道 B（方向/反例）模型与档位、目标快照与锁定工具链 |
+| [`skills/lean-block-protocol`](./skills/lean-block-protocol/SKILL.md) | Lean 工程 | **Lean 4 不可变分块证明与四门验收协议**：复制追加链、四门硬验收（0 error / 0 禁词 / 标准三公理 / 0 warning）、四件套归档与常见 Lean 4 / Mathlib 踩坑速查 | 项目根路径与锁定工具链 |
+| [`skills/mathlib-lookup`](./skills/mathlib-lookup/SKILL.md) | Lean 检索 | **Mathlib 4 五步引理检索协议**：项目 grep → 本地 Mathlib grep → Loogle → LeanSearch → `exact?`/`apply?` + 强制 `#check` 签名与隐含前提核对 | — |
+| [`skills/teaching-notes`](./skills/teaching-notes/SKILL.md) | 教案与讲义 | **数学与理工科教案/讲义编写与审核**：按概念依赖排序，融合通俗说明、符号出处、验算手算例、完整推导与自检题，清零自造词与工作记录痕迹（支持编写 / 只读审核双模式） | 学习对象、学科教学标准、模式（编写/只读审核）及可选独立审核模型 |
+| [`skills/quasi-stability-method`](./skills/quasi-stability-method/SKILL.md) | PDE 专题 | **耗散 PDE 拟稳定性方法分析指南**（基于 Chueshov–Fastovska–Ryzhkova 2019 综述）：吸收集、轨道差估计、紧半范数、吸引子有限维性、指数吸引与正则性分结论核查（含 von Karman 板案例） | — |
+| [`skills/asymptotic-boundary-control`](./skills/asymptotic-boundary-control/SKILL.md) | PDE 专题 | **间断反应–对流–扩散方程渐近边界控制指南**：条件 1–4 核对、分段外解与过渡层拼接 $H_0$、右边界约化反求 $h_0[g]$ 与常对流代数校验脚本（严格区分给定界面位置 $x_0(t)$ 与界面解值 $p(t,\varepsilon)$） | — |
+
+---
+
+## 快速安装
+
+任选以下方式之一（支持全套安装或仅拷贝所需单个子目录）：
+
+### 方式 1：安装到单个项目（推荐，不影响其他项目）
+```bash
+git clone https://github.com/xzx-yyds/math-research-skills.git /tmp/math-research-skills
+mkdir -p .agents/skills
+cp -R /tmp/math-research-skills/skills/* .agents/skills/
+```
+
+### 方式 2：安装到本机用户级全局技能目录
+```bash
+git clone https://github.com/xzx-yyds/math-research-skills.git ~/.local/share/math-research-skills
+mkdir -p ~/.agents/skills
+for d in ~/.local/share/math-research-skills/skills/*; do
+  ln -sfn "$d" ~/.agents/skills/"$(basename "$d")"
+done
+```
+
+### 仓库结构自检
+```bash
+python3 -B scripts/validate_repo.py
+python3 -B skills/asymptotic-boundary-control/scripts/check_example.py
+```
+
+---
+
+## 许可协议
+
+本仓库中的 Skill 指令、模板与校验脚本采用 [MIT License](./LICENSE)。专题方法笔记中引用的公开学术论文与教材版权归原作者及出版机构所有，本仓库不含任何受版权保护的第三方 PDF 原件。
