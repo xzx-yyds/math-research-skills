@@ -1,0 +1,6 @@
+name = "external_flux_probe"
+
+[[require]]
+name = "singular_perturbation_framework"
+git = "https://github.com/xzx-yyds/singular-perturbation-framework.git"
+rev = "b79da95923dfb6b421d608b4cbe2fda63ef417d5"
