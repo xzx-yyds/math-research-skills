@@ -15,7 +15,7 @@
 
 ---
 
-## 包含的 12 个独立可复用 Skill
+## 包含的 15 个独立可复用 Skill
 
 Skill 不授予工具、文件或派发权限。承重定理的外部证明工具在通用流程中可选；适用的本地规则若要求指定工具或更严格的隔离、次数限制，须遵守，不可用时停报受影响项。
 
@@ -24,13 +24,16 @@ Skill 不授予工具、文件或派发权限。承重定理的外部证明工�
 | Skill 目录 | 类型 | 核心用途 | 开工前必问确认项 |
 |---|---|---|---|
 | [`skills/research-spec-receipt-loop`](./skills/research-spec-receipt-loop/SKILL.md) | 论文写作 | **方案工程书（Spec）↔ 事前风险拆解与执行回执（Receipt）双环**：目标冻结后、初稿定稿前，对高代价路线分歧、承重前提或重实验执行两闸预审与单写手交接（含纯理论 / 混合计算双轨） | 角色 A / B 的模型与档位、往返上限 `L`、写权与停止条件 |
+| [`skills/math-paper-writing`](./skills/math-paper-writing/SKILL.md) | 数学论文写作 | 从已有证据起草或改写中文标题、摘要、引言与定理证明，区分已证结论、形式推导与有限观察；不补证关键定理，不代替独立审稿 | 读者、稿件和证据版本、可改范围、模型与档位、往返上限 |
 | [`skills/math-paper-independent-review`](./skills/math-paper-independent-review/SKILL.md) | 论文审核 | **数学论文独立复核、先盲读再对读仲裁与终版封板（Phases 0–7）**：防污染零剧透盲审、4 档可执行修改指令单、Phase 6 `N` 轮盲审辩论循环、Phase 7 术语文献出处实证核查与防质疑句清零 | `M1–M7` 各阶段模型与档位、Phase 3 上限 `K`、Phase 6 总轮数 `N` 与提前收口规则 |
 | [`skills/lean-formalization-independent-audit`](./skills/lean-formalization-independent-audit/SKILL.md) | Lean 审核 | **Lean 4 分轨独立审核**：作者四门自检不代替独立审核；轨道 A 检查清单与依赖、隔离冷编译与形式规格实质、独立消费探针；轨道 B 对照原问题核实方向与反例。分轨裁定，未跑记 `NOT_RUN` | 轨道 A（代码三门）与轨道 B（方向/反例）模型与档位、目标快照与锁定工具链 |
 | [`skills/lean-external-validation`](./skills/lean-external-validation/SKILL.md) | Lean 仓外验证 | 先冻结原题，再用独立下游项目检验公开接口；区分已知回归、留出题与库内审核 | 验收目标、角色与模型档位、轮数及停止条件、权限与构建预算、是否盲测 |
 | [`skills/lean-block-protocol`](./skills/lean-block-protocol/SKILL.md) | Lean 工程 | **Lean 4 不可变分块证明与四门验收协议**：复制追加链、四门硬验收（0 error / 0 禁词 / 标准三公理 / 0 warning）、四件套归档与常见 Lean 4 / Mathlib 踩坑速查 | 项目根路径与锁定工具链 |
 | [`skills/mathlib-lookup`](./skills/mathlib-lookup/SKILL.md) | Lean 检索 | **Mathlib 4 五步引理检索协议**：项目 grep → 本地 Mathlib grep → Loogle → LeanSearch → `exact?`/`apply?` + 强制 `#check` 签名与隐含前提核对 | — |
+| [`skills/mathlib-pr-preparation`](./skills/mathlib-pr-preparation/SKILL.md) | Mathlib4 贡献准备 | 核对上游政策和模板，查重并判断是否值得提交，整理接口与构建清单；不代写评论、不推送或开 PR | 候选来源和许可、角色与模型档位、轮次和停点、权限与构建预算 |
 | [`skills/teaching-notes`](./skills/teaching-notes/SKILL.md) | 教案与讲义 | **数学与理工科教案/讲义编写与审核**：按概念依赖排序，融合通俗说明、符号出处、验算手算例、完整推导与自检题，清零自造词与工作记录痕迹（支持编写 / 只读审核双模式） | 学习对象、学科教学标准、模式（编写/只读审核）及可选独立审核模型 |
 | [`skills/singular-perturbation-checklist`](./skills/singular-perturbation-checklist/SKILL.md) | PDE / ODE 专题 | **奇异摄动问题核查清单**（SP-01 至 SP-12）：小参数位置、层尺度、传输条件、一致误差及同一解的稳定性 | — |
+| [`skills/asymptotic-expansion`](./skills/asymptotic-expansion/SKILL.md) | 奇异摄动专题 | 一维定常标量边值问题的层尺度、内外递推、逐阶匹配与复合近似；分开报告形式展开、残量与解误差 | 原方程、数据与参数范围、解支、截断阶和目标范数 |
 | [`skills/singular-perturbation-barriers`](./skills/singular-perturbation-barriers/SKILL.md) | PDE 专题 | 一维奇异摄动 Dirichlet 问题的上下解构造、折点和通量条件；区分带内存在与给定解的一致误差估计 | 要构造带内解，还是估计给定解？ |
 | [`skills/pde-transmission-problems`](./skills/pde-transmission-problems/SKILL.md) | PDE 专题 | 一维定常线性固定界面的公共迹、加权通量跳量、闭侧唯一性与弱比较；不外推至自由界面 | 界面位置、通量方向及权重、构造或比较目标 |
 | [`skills/quasi-stability-method`](./skills/quasi-stability-method/SKILL.md) | PDE 专题 | **耗散 PDE 拟稳定性方法分析指南**（基于 Chueshov–Fastovska–Ryzhkova 2019 综述）：吸收集、轨道差估计、紧半范数、吸引子有限维性、指数吸引与正则性分结论核查（含 von Karman 板案例） | — |
@@ -60,14 +63,18 @@ done
 
 ### 算例与复跑
 
+- [匹配渐近展开](./skills/asymptotic-expansion/examples/matched.md)：双端层、右端层与固定界面层。手算精确误差，脚本抽查有限样点并检测错误方向。
+- [数学论文改写](./skills/math-paper-writing/examples/residual.md)：按文末步骤复算等号例，核对二阶误差所需的附加条件。写作自查不是独立审稿。
+- [Mathlib4 查重](./skills/mathlib-pr-preparation/examples/duplicate.md)：按例中只读命令核对 `Nat.Prime.odd_of_ne_two` 和讨论记录，复用现有声明，不提交别名。使用前重查[官方依据](./skills/mathlib-pr-preparation/references/upstream.md)。
 - [上下解手算例](./skills/singular-perturbation-barriers/examples/dirichlet.md)：两端层误差、小残量但误差不小的反例，以及通量跳量修正。
 - [固定界面算例](./skills/pde-transmission-problems/examples/jump.md)：中点夹逼、非对称区间与错误通量方向。
 - [Lean 仓外已知回归](./skills/lean-external-validation/examples/README.md)：非零跳量的存在与闭侧唯一性，以及两组斜率的残差。按[下游步骤](./skills/lean-external-validation/references/consumer.md)另备匹配工具链、依赖和下游锁；不作为新盲题。探针未形式化证明公共迹的数值。
 
-在仓库根目录运行结构自检和三个示例的代数检查（Python 3 标准库，勿开启优化）：
+在仓库根目录运行结构自检和四个示例脚本（Python 3 标准库，勿开启优化）：
 
 ```bash
 python3 -B scripts/validate_repo.py
+python3 -B skills/asymptotic-expansion/scripts/check_examples.py
 python3 -B skills/asymptotic-boundary-control/scripts/check_example.py
 python3 -B skills/pde-transmission-problems/scripts/check_example.py
 python3 -B skills/lean-external-validation/examples/check_witness.py
