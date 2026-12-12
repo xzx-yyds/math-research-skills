@@ -14,17 +14,20 @@ Label every claim in the state ledger and manuscript by evidence type and exact 
 Passing a `Spec` accepts only its contracted deliverable; it never automatically certifies the full paper's claims.
 
 ## 2. Incremental One-Way Lock
-- Lock verified lemmas, benchmarks, and interfaces by `(statement/implementation + hypotheses/dependencies + version/SHA-256 + verified scope)`.
-- Unchanged locked items require only reference-consistency checks; do not re-run them merely for stylistic preference.
-- Reopen incrementally **only** upon: (1) a genuine new counterexample, (2) a substantive change in inputs/premises/implementation, (3) corrupted/missing evidence, or (4) explicit user authorization. Record the reason, invalidated scope, and dependency closure in the unique ledger while preserving prior versions read-only. Changing success criteria requires user approval and never retroactively certifies prior runs.
+- For dependencies in the existing ledger, record only direct prerequisites and exceptional blockers. Derive affected dependents by following those links in reverse; do not maintain a second invalidation list, prescribe a fixed column layout or repeat common gates per row.
+- In the original run manifest and `acceptance.md`, link each criterion to its obligation, Spec version, run and actual `dispatch_id`, the relevant sub-object’s input, dependency and environment fingerprints, evidence hash/location and coverage. Preserve prior records. A late or superseded receipt is evidence only, not permission to write or advance.
+- The controller may reuse accepted evidence only after checking and recording that it is intact and the relevant inputs, dependencies, environment and criterion are unchanged. Unrelated edits do not force a rerun. Assess never-accepted artifacts against current criteria; never splice incompatible versions into a pass. Changing criteria requires user approval.
+- Reopen only affected obligations and their dependent closure for material changes, missing or corrupt evidence, or a confirmed refutation; record cause and scope. Check even a late counterexample against the exact step or proposition, current hypotheses and conclusion. Archive inapplicable cases; leave uncertain cases pending. A broken step need not falsify the theorem. If the target or a core assumption falls, stop that item and refer it to the user.
 
 ## 3. Role B Veto & Non-Erasure
-- Role B's raw rejections, failures, and unrun records are archived verbatim in `runs/<run_id>/` and linked as blockers in the unique state ledger.
+- Role B's raw rejections, failures, and unrun records are archived verbatim in `runs/<run_id>/` and linked in the unique ledger where the controller confirms they block current work.
 - Role A cannot delete Role B's blockers by disagreement; even if the user authorizes continued exploration, a failed or unrun check remains recorded as `FAIL` / `NOT RUN` until actually re-verified.
 
 ## 4. Handoff to Post-Draft Independent Review
-- Once the full draft and evidence are frozen (source, bibliography, compiled PDF, build logs, evidence pointers), hand off to [`math-paper-independent-review`](../../math-paper-independent-review/SKILL.md).
-- Re-confirm all post-draft reviewer models, reasoning efforts, `K`, `N`, and early-exit policy with the user from scratch.
+- A working handoff is a non-authoritative snapshot: stop point, next action, optionally unrecorded local dead ends. For status, write ownership, attempts spent and formal failures, point only to the ledger/original run. Supply necessary authorized text separately to recipients without read access. Never forward the author handoff to independent reviewers.
+- Freeze the full draft and evidence. Ordinary independent whole-draft review receives the original problem, frozen draft, necessary evidence and sources, not author commentary. For [`math-paper-independent-review`](../../math-paper-independent-review/SKILL.md), use its narrower blind allowlist instead; do not forward the ordinary evidence package.
+- Verify effective inputs, session history, automatically injected memory and actual tool visibility. A fresh window or empty folder alone is insufficient. Verify file access against the allowlist without scanning excluded materials; for tool-free work supply the complete allowed content inline. If isolation is unverifiable, do not claim zero spoilers; stop and report when required.
+- When starting post-draft blind review, re-confirm all reviewer models, reasoning efforts, `K`, `N`, and early-exit policy with the user from scratch.
 - Exclude Role A, Role B, and any session inheriting their context/memory from `M1`, `M2`, `M3`, and `M5`.
 - Exclude `Spec`, `Receipt`, pre-flight logs, `runs/`, `proof_obligations`, and author self-evaluations from all blind-review inputs. Pre-draft dual-loop passes never reduce post-draft review rounds `N`.
 

@@ -1,16 +1,16 @@
 ---
 name: lean-formalization-independent-audit
 description: >-
-  Zero-context, read-only, cross-model independent audit protocol for Lean 4 formalization packages (Gates A, B, and C + strategic/counterexample review).
+  Read-only independent audit protocol for Lean 4 formalizations: Track A (engineering gates A/B/C) and Track B (mathematical fidelity and counterexamples).
   Use when certifying Lean 4 theorem packages before permanent freezing, auditing axiom/dependency isolation, verifying Meta.isDefEq and BinderInfo locks, or running isolated cold-recompilation and independent consumer probes.
   Always asks the user to choose exact models and reasoning efforts before launching audit tracks.
 ---
 
-# Independent Lean 4 Formalization Audit Protocol (Gates A / B / C)
+# Independent Lean 4 Formalization Audit Protocol (Tracks A and B)
 
-Use this skill to perform **strictly read-only, zero-generation-context independent certification** of Lean 4 formalization packages or milestones.
+Use this skill to audit frozen Lean 4 packages or milestones without modifying the target. It grants no tool or file permissions; stricter local policy applies.
 
-> **Core Principle**: The sole acceptance bar is **four hard gates + isolated cold recompilation + genuine semantic consumption**—never the author's claim that "it compiled".
+> **Author baseline**: Successful compilation, no forbidden constructs or placeholders, standard axioms only, and zero warnings are the author's four checks. They do not replace either independent track. Gates A/B/C below belong to Track A only.
 > **Interactive Model Selection (Mandatory)**: Never hardcode audit models or reasoning levels. Before starting, ask the user to confirm the exact model and reasoning effort for Track A (code verification) and/or Track B (mathematical direction & counterexample audit), plus target package paths and baseline hashes.
 
 ---
@@ -18,20 +18,23 @@ Use this skill to perform **strictly read-only, zero-generation-context independ
 ## 0. Pre-Start Confirmation & Dual-Track Roles
 
 Before launching any audit window, ask the user to confirm:
-1. **Target package & frozen manifest**: repository root, candidate package directory, `final-files.sha256` (or `sources.sha256` / `products.sha256`), locked Lean toolchain path & SHA-256, and immutable baseline check command (e.g., `./verify.sh --immutable`).
+1. **Frozen target**: Identify the statements and baseline hashes. For B, identify the original problem or paper and relevant definitions. For A, confirm the repository root, package directory, `final-files.sha256` (or `sources.sha256` / `products.sha256`), locked Lean toolchain path & SHA-256, and immutable baseline check command (e.g., `./verify.sh --immutable`).
 2. **Audit track(s) & exact models** (chosen per run by the user):
-   - **Track A — Independent Lean Code Audit (Gates A/B/C)**: Model = `[Ask user]`, Effort = `[Ask user]`. Strictly read-only, 0% generation context.
+   - **Track A — Independent Lean Code Audit (Gates A/B/C)**: Model = `[Ask user]`, Effort = `[Ask user]`. Read-only on the frozen package. Check formal specifications, quantifiers, non-vacuity and substantive instances as well as engineering integrity.
    - **Track B — Direction, Scope & Counterexample Audit**: Model = `[Ask user]`, Effort = `[Ask user]`. Checks theorem alignment against paper/contract, searches for vacuous assumptions, swapped quantifiers, or counterexamples; never substitutes for Track A compilation.
 3. **Runtime Hygiene Rules**:
    - Strictly read-only on the target repository and toolchain; run all cold builds, mutation tests, and probes inside an exclusive `/tmp/audit-<tag>-XXXXXX/` directory and clean it completely upon exit.
    - Never run `lake update` or `lake clean`; use the locked `lean` binary directly with `-DwarningAsError=true`; run Python with `python3 -B` (`PYTHONDONTWRITEBYTECODE=1`).
-   - Do not read external quota/credential files or silently swap models. If context approaches 90% or hits 2–3 consecutive 5-minute 502 errors, stop cleanly and hand off to a fresh window of the same approved configuration.
+   - Do not read external quota/credential files or silently swap models. On context loss or repeated service failure, stop cleanly; recheck isolation on resumption. A new window does not reset mathematical attempts.
+4. **Independent Inputs**: Verify actual inputs, session history, memory (including automatic injections) and effective tool visibility. A new window or empty directory is not sufficient. Limit file tools to the approved track inputs below; verify boundaries without scanning excluded files. Exclude author handoffs, generation history, prior verdicts, proposed answers and risk cues, including those embedded in otherwise permitted files. Never claim zero spoilers if unverifiable; stop and report when required.
+   - **A**: Allow only the frozen formal specification, package, dependency closure, locked toolchain and necessary technical manifests, documentation and build evidence. Do not sweep the parent workspace.
+   - **B**: Allow the original problem or paper, definitions, frozen formal statements and necessary dependencies, not Track A's judgments. Tool-free readers may receive complete approved text directly without a directory; this cannot substitute for compilation. Keep PDFs unchanged; resolve ambiguity only with approved minimal verbatim excerpts. Isolate and log spoilers outside the review, never silently rewrite them.
 
 ---
 
 ## 1. Track A — Standard Three-Gate Audit Checklist
 
-Capture pre-audit and post-audit snapshots of the target repo (immutable check + SHA-256 of candidate ledgers) and assert **zero modification** to the original workspace.
+Capture pre-audit and post-audit snapshots within the authorized scope (immutable check + SHA-256 of candidate manifests). Report exactly which paths were verified unchanged.
 
 ### Gate A — Manifests, Source Policy, Isolation & Audit Script Hardening
 1. **Ledger & Hash Integrity**: Recompute SHA-256 for every file in `sources.sha256`, `products.sha256`, `upstream_manifests.sha256`, and `final-files.sha256`; assert exact set equality (no extras, no duplicates, no stale hashes, clean `wip/`).
@@ -66,13 +69,17 @@ Capture pre-audit and post-audit snapshots of the target repo (immutable check +
 
 ---
 
-## 2. Verdicts & Report Format
+## 2. Track B — Mathematical Direction and Counterexamples
 
-Use one of three explicit verdicts:
-- **`PASS`**: Gates A, B, and C all pass with zero blocking issues and accurate documentation.
-- **`PASS_WITH_ALIGNMENT_NOTES`**: Mathematical core and Gates A/B/C pass; only minor non-blocking wording or alignment notes remain.
+Compare the formal statements with the original mathematical problem or paper, not just the frozen formal specification. Match definitions, domains, hypotheses, quantifier order, constants, conclusions and witnesses in both directions. Look for weakened targets, added assumptions and counterexamples. For small parameters, use the authorized [blank singular perturbation checklist](../singular-perturbation-checklist/SKILL.md), never the author's answers. Record the source location and exact formal declaration for each finding. This track does not certify compilation.
+
+## 3. Verdicts & Report Format
+
+Report **Track A** (each gate A/B/C) and **Track B** separately with scope and evidence. Neither implies the other. Mark every unexecuted check or track `NOT_RUN` with a reason; missing required checks block a pass. Never extend a partial result to the entire package or original theorem.
+- **`PASS`**: All required checks in that track passed: A requires all three gates and accurate documentation; B requires demonstrated fidelity with no unresolved substantive mismatch.
+- **`PASS_WITH_ALIGNMENT_NOTES`**: Same substantive checks passed for the stated track; only minor non-blocking wording notes remain.
 - **`REVISE_REQUIRED` (or `FAIL / BLOCKED`)**: Blocking defects found (unused/vacuous hypotheses, dead witness calls, invalid counterexamples, incomplete consumer coverage, hash/count/math-scope mismatches, or axiom/isolation failures). Must be fixed and re-audited before freezing.
 
-Tag every statement by evidence level—**`[SOURCE]`** (directly read code/compile output), **`[RECORD]`** (archived log, not a substitute for recompilation), or **`[JUDGMENT]`** (mathematical/engineering assessment)—and archive the report alongside `Audit<Pkg>.lean` and `SHA256SUMS` outside the audited repository.
+Tag every statement by evidence level—**`[SOURCE]`** (directly read code/compile output), **`[RECORD]`** (archived log, not a substitute for recompilation), or **`[JUDGMENT]`** (mathematical/engineering assessment)—and archive the report, `SHA256SUMS` and any generated `Audit<Pkg>.lean` in approved storage outside the audited repository before cleaning temporary files.
 
 Read [references/audit-gates.md](./references/audit-gates.md) for common Lean 4 audit failure modes and negative-control checklists.

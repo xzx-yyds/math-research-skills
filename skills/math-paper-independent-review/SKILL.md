@@ -42,7 +42,7 @@ Confirm the following with the user before starting:
 | **Phase 7A** | `M7` Terminology Auditor | Read-only; verifies literature citations for math terms, flags coined jargon & defensive filler | `[Ask user: Agent / model / effort]` |
 | **Phase 7C** | `M4` Final Cleaner | Applies approved terminology/filler cleanup, mechanical zero-residual scan & final seal | `[Ask user: Agent / model / effort]` |
 
-*(If substantial new proofs use an external theorem prover, confirm its configuration separately.)*
+This skill grants no tool or file permissions. Follow stricter local policy, including any mandatory prover route for substantial new proofs. Confirm the prover configuration where used; stop and report if required access is unavailable.
 
 ---
 
@@ -51,17 +51,19 @@ Confirm the following with the user before starting:
 1. **Immutable Originals**: Never overwrite original `.tex`/`.bib`/PDF/plan files. Edit only in a sibling revision directory and verify every frozen original with `shasum -a 256` after every edit.
 2. **Zero-Spoiler Isolation & Anti-Contamination**:
    - Exclude all author/drafting/pre-draft dual-loop (`A`/`B`) sessions and memory-inheriting sessions from `M1`, `M2`, `M3`, and `M5`.
-   - Blind-read inputs contain **only** the initial goal/requirements file + current PDF (do not follow embedded pointers to handoffs/ledgers; inspect single `.tex` lines only when PDF text extraction creates symbol ambiguity; `M5` may also read an approved public errata note).
-   - **Strictly forbidden for blind windows**: prior drafts, prior reviews/rebuttals, change logs, pre-draft `Spec`/`Receipt`, `runs/`, `handoff`, `proof_obligations`, `archive/`, or author self-evaluations.
+   - Ordinary independent whole-draft review may use the original problem, frozen draft, necessary evidence and sources, never an author handoff. **Do not send that package to blind readers.** Their project inputs are only the initial goal/requirements and current frozen PDF (`M5` may also receive approved, spoiler-free public errata). Do not follow embedded pointers.
+   - Check effective inputs, session history, memory (including automatic injections) and actual tool visibility before each blind pass. A fresh window or empty folder alone is insufficient. Verify file tools against the allowlist without searching excluded material. With no tools, supply complete authorized content directly; no directory is required. If isolation is uncertain, never claim zero spoilers; stop and report for a required blind pass.
+   - Keep the PDF unchanged. For extraction ambiguity, supply only the approved minimal verbatim source excerpt. Isolate and log any spoiler-bearing material outside the blind context, never silently rewrite it. If necessary content cannot be supplied cleanly or a leak occurred, stop and report.
+   - **Strictly forbidden for blind windows**: prior drafts, prior reviews/rebuttals, change logs, pre-draft `Spec`/`Receipt`, `runs/`, `handoff`, `proof_obligations`, `archive/`, author self-evaluations, proposed answers, risk hints or filled checklists.
    - `M2` and `M3` **must seal their blind first-pass judgment before seeing peer reports**; once revealed, label that stage "peer-arbitration", no longer "zero-spoiler".
-   - Write all `pdftotext` extracts and verification scripts to `/tmp`; never read binary PDFs directly with raw text file readers.
+   - When authorized, write `pdftotext` extracts and verification scripts only to isolated temporary storage; never read binary PDFs directly with raw text file readers.
 3. **Eight Core Mathematical Review Criteria**:
    1. Check scope fidelity against initial goals (no overclaiming, silent shrinking, or theorem bait-and-switch).
    2. Never presume the author's claims are true.
    3. Verify sufficiency of hypotheses for every theorem, proposition, and lemma.
    4. Check function spaces, regularity, a priori estimates, compactness, limit passages, and quantifier order step by step.
    5. Verify hypotheses of every cited external theorem.
-   6. Actively attempt counterexamples and extreme/degenerate parameter regimes.
+   6. Actively attempt counterexamples and extreme/degenerate parameter regimes. For small-parameter problems, use only the authorized [blank singular perturbation checklist](../singular-perturbation-checklist/SKILL.md), not project-specific prompts.
    7. Mark unverifiable external theorem numbers/constants/hypotheses explicitly as **UNVERIFIED**—never reconstruct them silently to endorse a proof.
    8. Reject self-coined jargon, over-compressed noun stacks, and process-trace prose.
 4. **Terminology, Style & Objectivity**:
@@ -71,7 +73,8 @@ Confirm the following with the user before starting:
    - Delete sentences that only defend against imagined criticism without advancing the argument, while **strictly preserving** genuine mathematical boundaries, scope limits, and counterexample hypotheses.
    - Keep proofs formula-rich and concise; avoid gratuitous new letters/subscripts; never flatter the user; never fabricate or tamper with calculations, citations, or checks.
 5. **Substantial New Proofs Gate**:
-   - Any new theorem, key lemma, or substantial proof repair (beyond notation/typo/disambiguation) must be frozen, proved/verified cleanly (via approved external prover if configured, respecting the cross-phase max-2 mathematical attempt cap per obligation ID), and independently step-checked by `M4` before insertion without altering original proof substance.
+   - Freeze any new theorem, key lemma or substantial repair. Use the approved proof and verification route; preserve original outputs and gaps read-only. Before insertion, `M4` independently rechecks every step without altering proof substance. This is writer-side verification, not blind review.
+   - For external proofs, check the existing ledger first: initial submission plus at most one targeted mathematical repair per theorem across phases. Neither a fresh window nor a new ID, run or version restores attempts. Stop and refer exhausted items to the user.
 
 ---
 

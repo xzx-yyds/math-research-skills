@@ -1,5 +1,7 @@
 # Phase-by-Phase Execution Details (`math-paper-independent-review`)
 
+Apply the [isolation rules](../SKILL.md) to each blind pass, including `M2` and `M3` before disclosure. Record actual inputs, isolation checks and any exceptions outside the blind context. The controller keeps dispatch and acceptance records out of blind inputs.
+
 ## Phase 1 — Lead Independent Review (`M1`, Read-Only)
 1. **Boundary & Goal Coherence**: Independently check whether the initial goals, model boundaries, and core assumptions are mathematically consistent and non-circular.
 2. **Scope Drift Check**: Verify whether the manuscript overclaims, silently narrows conditions, or substitutes easier propositions.
@@ -27,16 +29,16 @@
 - Escalate substantive unresolved disputes or goal/scope changes to the user before Phase 5.
 
 ## Phase 5 — Sibling-Directory Revision & Zero-Warning Build (`M4`)
-- Copy originals to a sibling revision directory; never modify originals.
+- Copy originals to a sibling revision directory; never modify originals. Before switching writers, confirm the prior writer and related processes have stopped writing and verify the returned version and hashes of affected paths.
 - Execute **only** Tier 1 and Tier 2A; respect Tier 3.
 - Apply the substantial-new-proof gate (respecting cross-phase attempt caps; document why non-triggered edits are non-substantive).
 - Compile with `latexmk` / project compiler: **0 Error, 0 Warning, 0 Undefined reference, 0 Overfull hbox**; verify `pdftotext` has zero `??` / `[?]`; verify `shasum -a 256` of every frozen original is unchanged.
 
 ## Phase 6 — Blind Verification Loop (`M5 → M6 → M4`, `N` User-Confirmed Rounds)
-- **Step 6A (`M5`, Fresh Clean Read-Only Window)**: Read only initial goals/requirements (+ approved public errata if any) and the revised PDF. Output a 5-section verification report marking unverified external items explicitly.
+- **Step 6A (`M5`, Fresh Clean Read-Only Window)**: Recheck isolation each round. Read only initial goals/requirements (+ approved spoiler-free public errata if any) and the revised PDF. Output a 5-section verification report marking unverified external items explicitly.
 - **Step 6B (`M6`, Read-Only Rebuttal)**: Audit `M5` against latest `.tex`, revised PDF, and local primary literature (access to raw experimental scripts/data requires explicit per-item user authorization with paths & hashes; never pass author `Spec`/`Receipt` as proof). Classify every point as `Upheld (must fix) / Partial (minimal tweak) / Rebutted (with source proof, font verification, or primary citation)` and tag whether substantial new proof gating applies.
 - **Step 6C (`M4` Minimal Fix)**: Present `M5` + `M6` synthesis to the user; apply only user-approved minimal edits, rebuild zero-warning, and re-verify frozen original SHA-256s.
-- **Exit Rule**: Continue until `k = N` with zero fatal/substantive gaps (or user explicitly approves early exit). If round `N` still uncovers fatal/substantive gaps, halt and ask the user whether to authorize round `N + 1`.
+- **Exit Rule**: Require zero fatal/substantive gaps at `k = N` or at any user-approved early exit. If round `N` still uncovers fatal/substantive gaps, halt and ask the user whether to authorize round `N + 1`.
 
 ## Phase 7 — Empirical Terminology Citation & Anti-Filler Cleanup (`M7 → M4`)
 - **Step 7A (`M7`, Read-Only)**: Audit both user-flagged terms and a full-manuscript sweep (titles, abstract, section headings, theorem statements, proofs, remarks, conclusions). Verify every retained math term against local primary literature or live web search (never fabricate citations; never discard genuinely standard terms). Produce two separate tables:
@@ -48,6 +50,12 @@
   2. Verify display equations and labels did not drift;
   3. Confirm 0 Error / 0 Warning / 0 Undefined reference / 0 Overfull hbox, zero `??`/`[?]`, embedded fonts;
   4. Verify all frozen originals' `shasum -a 256` remain byte-identical.
+
+## Incremental Rechecks
+
+In the original run manifest and acceptance record, bind each criterion to its obligation, applicable Spec version, run ID and distinct `dispatch_id`, sub-object input/dependency/environment fingerprints, evidence and coverage. Stale reports confer no write or advancement rights. Reuse accepted evidence only after the controller records its integrity and unchanged relevant fingerprints and criteria; assess unaccepted artifacts under current criteria. Do not mix incompatible versions, rerun unrelated checks or skip required blind rounds.
+
+Test late counterexamples against the current hypotheses and exact conclusion or proof step. Archive inapplicable cases and mark uncertain ones pending. Reopen only a refuted step and its affected dependents. A broken proof need not imply a false theorem. If the goal or a core assumption is refuted, stop that item and refer it to the user.
 
 ## Final Seal Checklist
 
