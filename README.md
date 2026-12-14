@@ -15,7 +15,7 @@
 
 ---
 
-## 包含的 16 个独立可复用 Skill
+## 包含的 21 个独立可复用 Skill
 
 Skill 不授予工具、文件或派发权限。承重定理的外部证明工具在通用流程中可选；适用的本地规则若要求指定工具或更严格的隔离、次数限制，须遵守，不可用时停报受影响项。
 
@@ -37,6 +37,11 @@ Skill 不授予工具、文件或派发权限。承重定理的外部证明工�
 | [`skills/asymptotic-expansion`](./skills/asymptotic-expansion/SKILL.md) | 奇异摄动专题 | 一维定常标量边值问题的层尺度、内外递推、逐阶匹配与复合近似；分开报告形式展开、残量与解误差 | 原方程、数据与参数范围、解支、截断阶和目标范数 |
 | [`skills/singular-perturbation-barriers`](./skills/singular-perturbation-barriers/SKILL.md) | PDE 专题 | 一维奇异摄动 Dirichlet 问题的上下解构造、折点和通量条件；区分带内存在与给定解的一致误差估计 | 要构造带内解，还是估计给定解？ |
 | [`skills/pde-transmission-problems`](./skills/pde-transmission-problems/SKILL.md) | PDE 专题 | 一维定常线性固定界面的公共迹、加权通量跳量、闭侧唯一性与弱比较；不外推至自由界面 | 界面位置、通量方向及权重、构造或比较目标 |
+| [`skills/fourier-shell-averaging`](./skills/fourier-shell-averaging/SKILL.md) | PDE 频壳估计 | 用格点差排除壳内低频卷积，核算高频尾项和导数损失 | 周期域、谱变量、壳宽、系数正则性、目标阶 |
+| [`skills/low-mode-secants`](./skills/low-mode-secants/SKILL.md) | PDE 低模观测 | 从解差能量推导历史估计，用归一化割线检验瞬时 Lipschitz 重构 | 轨道范围、同力条件、范数与固定投影 |
+| [`skills/parabolic-schur-reduction`](./skills/parabolic-schur-reduction/SKILL.md) | 抛物方程消元 | 全轴双向 Green 算子、共振带 Schur 补与原方程回代 | 时间域、谱移、扰动的定义域与范数 |
+| [`skills/time-window-residuals`](./skills/time-window-residuals/SKILL.md) | 抛物方程残差 | 用滑动正弦截断从有限窗下界扣除导数代价，分别检查正向与伴随 | 窗长、端点条件、起点覆盖、是否要求满射 |
+| [`skills/semigroup-exponential-tracking`](./skills/semigroup-exponential-tracking/SKILL.md) | PDE 长期动力学 | 用原半群像集检验晚时比较点是否能产生零时跟踪轨道 | 原方程、初值集、候选集合、速率与常数量词 |
 | [`skills/quasi-stability-method`](./skills/quasi-stability-method/SKILL.md) | PDE 专题 | **耗散 PDE 拟稳定性方法分析指南**（基于 Chueshov–Fastovska–Ryzhkova 2019 综述）：吸收集、轨道差估计、紧半范数、吸引子有限维性、指数吸引与正则性分结论核查（含 von Karman 板案例） | — |
 | [`skills/asymptotic-boundary-control`](./skills/asymptotic-boundary-control/SKILL.md) | PDE 专题 | **间断反应–对流–扩散方程渐近边界控制指南**：条件 1–4 核对、分段外解与过渡层拼接 $H_0$、右边界约化反求 $h_0[g]$ 与常对流代数校验脚本（严格区分给定界面位置 $x_0(t)$ 与界面解值 $p(t,\varepsilon)$） | — |
 
@@ -64,6 +69,11 @@ done
 
 ### 算例与复跑
 
+- [同壳的两种频移](./skills/fourier-shell-averaging/examples/shell.md)：为什么轴向低频被滤掉，斜向低频却保留？
+- [低模与短弦](./skills/low-mode-secants/examples/secants.md)：各阶范数有界，为什么固定投影仍可能漏掉整条割线？
+- [共振带反馈](./skills/parabolic-schur-reduction/examples/feedback.md)：带外反馈和带外源项分别改变什么？
+- [有限窗正下界](./skills/time-window-residuals/examples/heat.md)：在共振与非共振热模态上精确扣除截断代价。
+- [热方程的跟踪初值](./skills/semigroup-exponential-tracking/examples/phase.md)：晚时代表为什么未必能回传到初始时刻？
 - [难题探索提问卡](./skills/explore-hard-problems/cheatsheet.md)：从有限时间有界到全时间统一估计，比较延长检验与寻找统一递推界的用途。
 
 - [匹配渐近展开](./skills/asymptotic-expansion/examples/matched.md)：双端层、右端层与固定界面层。手算精确误差，脚本抽查有限样点并检测错误方向。
@@ -73,10 +83,15 @@ done
 - [固定界面算例](./skills/pde-transmission-problems/examples/jump.md)：中点夹逼、非对称区间与错误通量方向。
 - [Lean 仓外已知回归](./skills/lean-external-validation/examples/README.md)：非零跳量的存在与闭侧唯一性，以及两组斜率的残差。按[下游步骤](./skills/lean-external-validation/references/consumer.md)另备匹配工具链、依赖和下游锁；不作为新盲题。探针未形式化证明公共迹的数值。
 
-在仓库根目录运行结构自检和四个示例脚本（Python 3 标准库，勿开启优化）：
+在仓库根目录运行结构自检和九个示例脚本（Python 3 标准库，勿开启优化）：
 
 ```bash
 python3 -B scripts/validate_repo.py
+python3 -B skills/fourier-shell-averaging/scripts/check_example.py
+python3 -B skills/low-mode-secants/scripts/check_example.py
+python3 -B skills/parabolic-schur-reduction/scripts/check_example.py
+python3 -B skills/time-window-residuals/scripts/check_example.py
+python3 -B skills/semigroup-exponential-tracking/scripts/check_example.py
 python3 -B skills/asymptotic-expansion/scripts/check_examples.py
 python3 -B skills/asymptotic-boundary-control/scripts/check_example.py
 python3 -B skills/pde-transmission-problems/scripts/check_example.py
