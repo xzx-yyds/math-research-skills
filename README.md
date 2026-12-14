@@ -15,7 +15,7 @@
 
 ---
 
-## 包含的 15 个独立可复用 Skill
+## 包含的 16 个独立可复用 Skill
 
 Skill 不授予工具、文件或派发权限。承重定理的外部证明工具在通用流程中可选；适用的本地规则若要求指定工具或更严格的隔离、次数限制，须遵守，不可用时停报受影响项。
 
@@ -23,6 +23,7 @@ Skill 不授予工具、文件或派发权限。承重定理的外部证明工�
 
 | Skill 目录 | 类型 | 核心用途 | 开工前必问确认项 |
 |---|---|---|---|
+| [`skills/explore-hard-problems`](./skills/explore-hard-problems/SKILL.md) | 难题探索 | 从一般原题倒推下一步，判断候选结果能消除什么障碍、失败能排除什么，以及何时换路 | 原题与不可改条件、探索范围、模型与推理档位、轮次上限与停止条件 |
 | [`skills/research-spec-receipt-loop`](./skills/research-spec-receipt-loop/SKILL.md) | 论文写作 | **方案工程书（Spec）↔ 事前风险拆解与执行回执（Receipt）双环**：目标冻结后、初稿定稿前，对高代价路线分歧、承重前提或重实验执行两闸预审与单写手交接（含纯理论 / 混合计算双轨） | 角色 A / B 的模型与档位、往返上限 `L`、写权与停止条件 |
 | [`skills/math-paper-writing`](./skills/math-paper-writing/SKILL.md) | 数学论文写作 | 从已有证据起草或改写中文标题、摘要、引言与定理证明，区分已证结论、形式推导与有限观察；不补证关键定理，不代替独立审稿 | 读者、稿件和证据版本、可改范围、模型与档位、往返上限 |
 | [`skills/math-paper-independent-review`](./skills/math-paper-independent-review/SKILL.md) | 论文审核 | **数学论文独立复核、先盲读再对读仲裁与终版封板（Phases 0–7）**：防污染零剧透盲审、4 档可执行修改指令单、Phase 6 `N` 轮盲审辩论循环、Phase 7 术语文献出处实证核查与防质疑句清零 | `M1–M7` 各阶段模型与档位、Phase 3 上限 `K`、Phase 6 总轮数 `N` 与提前收口规则 |
@@ -62,6 +63,8 @@ done
 ```
 
 ### 算例与复跑
+
+- [难题探索提问卡](./skills/explore-hard-problems/cheatsheet.md)：从有限时间有界到全时间统一估计，比较延长检验与寻找统一递推界的用途。
 
 - [匹配渐近展开](./skills/asymptotic-expansion/examples/matched.md)：双端层、右端层与固定界面层。手算精确误差，脚本抽查有限样点并检测错误方向。
 - [数学论文改写](./skills/math-paper-writing/examples/residual.md)：按文末步骤复算等号例，核对二阶误差所需的附加条件。写作自查不是独立审稿。
