@@ -1,7 +1,7 @@
 ---
 name: research-spec-receipt-loop
 description: >-
-  On-demand dual-loop research and mathematical paper writing workflow (Planner Spec <-> Decomposer/Executor Risk Receipt).
+  On-demand research planning, risk decomposition, and execution workflow.
   Use after the research problem and goal are frozen and before the full draft is finalized, whenever a high-cost route decision, load-bearing assumption, or heavy computational experiment needs pre-flight risk decomposition and structured evidence receipts.
   Always asks the user to choose the model, reasoning effort, and loop limit for each role before starting.
 ---
