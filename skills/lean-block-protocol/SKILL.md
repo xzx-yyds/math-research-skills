@@ -28,6 +28,14 @@ description: >-
 | **Honest Open Obligations** | Unproved steps stay explicit `Prop` fields or open obligations in the acceptance record—never substitute toy models, special cases, or uninstantiated assumptions for general theorems. |
 | **Exact Scope Documentation** | State every assumption, derivative/regularity interface, and domain boundary explicitly in the block's acceptance record. |
 
+### Optional: Parallel Proofs Across a Fixed Interface
+
+Use this split only when authorized and the two proofs can proceed independently. Before freezing the signatures, definitions and their versions, compare them with the original goal: check hypotheses, quantifier order, nonemptiness, which claims must share a witness, and which constants and thresholds may depend on which parameters. A bound for each small `ε` with a different `C` does not give a uniform bound.
+
+- In separate workspaces, prove the **conditional result** with each missing premise as an explicit argument, and **derive those premises from the original data** without relying on the result, even indirectly. No placeholders, new axioms, unilateral signature changes or expanded write access. If an interface needs revision, reconcile it before proceeding.
+- One writer integrates by copy-append, not cross-block imports. Supply every argument, recheck witness identity and parameter dependence, and compare the resulting type with the original goal. If any premise remains open, list it and report only the conditional result. For the original goal, run all four gates on the integrated proof and retain the project's required dependency checks, kernel replay and independent review. Self-checks are not blind review.
+- Stagger heavy cold builds and kernel replays on a shared machine unless measured capacity and isolation support overlap. If contention or interface rework offsets the benefit, integrate sequentially. Compare elapsed time, rework and manual intervention against equivalent sequential work before claiming a speedup.
+
 ## 2. Seven-Step Block Workflow
 
 ```bash
@@ -63,7 +71,7 @@ lean -DwarningAsError=true "$BLOCK_FILE"
 
 ## 4. Handling Proof Failures
 1. Separate **mathematical failures** from **environment/toolchain failures**.
-2. Never retry the exact same failing tactic three times; switch to an equivalent formulation (`convert!`, explicit function equality, helper lemma, `interval_cases`).
+2. When a failure yields no new information, locate the first failing step instead of repeating it. Test a different explanation, isolate a helper lemma or try an equivalent formulation (`convert!`, explicit function equality). Difficulty alone does not establish impossibility. New evidence can justify further work only within existing permissions, retry limits and stop conditions.
 3. Keep failed prototype logs strictly separate from accepted archival logs.
 
 ## 5. Pre-Delivery Checklist
