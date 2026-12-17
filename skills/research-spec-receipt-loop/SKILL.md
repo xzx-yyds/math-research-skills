@@ -2,7 +2,7 @@
 name: research-spec-receipt-loop
 description: >-
   On-demand research planning, risk decomposition, and execution workflow.
-  Use after the research problem and goal are frozen and before the full draft is finalized, whenever a high-cost route decision, load-bearing assumption, or heavy computational experiment needs pre-flight risk decomposition and structured evidence receipts.
+  Skip open-ended exploration by default. Consider this loop only for a concrete, testable decision about costly work after the goal and scope are frozen and before the full draft and evidence are frozen. Require all three trigger conditions and current user authorization.
   Always asks the user to choose the model, reasoning effort, and loop limit for each role before starting.
 ---
 
@@ -18,6 +18,8 @@ Use this skill for **high-cost, falsifiable decisions** between freezing the res
 ## 0. Trigger Gate & Pre-Start Confirmation
 
 At theorem-contract freeze, use the [blank singular perturbation checklist](../singular-perturbation-checklist/SKILL.md) as relevant, even when bypassing this loop. This skill grants no access or execution rights. Stricter local rules prevail, including mandatory prover use; stop and report if a required tool is unavailable.
+
+Open-ended exploration does not require a Spec to try a new method. If a concrete decision arises about whether to commit to costly work, check all three conditions below and obtain the user's confirmation for this run before starting the loop.
 
 ### When to Activate (All 3 Required)
 1. You can write a concrete stop rule: **"If X fails, we will not do Y."**

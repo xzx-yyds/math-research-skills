@@ -1,6 +1,6 @@
 ---
 name: quasi-stability-method
-description: 基于 Chueshov–Fastovska–Ryzhkova 2019 综述的拟稳定性方法指南。用于耗散PDE的吸收集、轨道差估计、紧半范数、全局吸引子有限维性、指数吸引与正则性条件核查；含 von Karman 板方程内部阻尼案例。按结论分开检查假设，不把综述或数值轨道当证明。
+description: 拟稳定性方法参考。仅在指定此法或需要核查其轨道差估计、紧半范数及相关定理条件时选读；不因出现耗散 PDE、吸引子或稳定性就预选此法。基于 Chueshov–Fastovska–Ryzhkova 2019 综述，含板方程案例；不把综述或数值轨道当证明。
 ---
 
 # 拟稳定性：从轨道差估计到有条件的吸引子结论
