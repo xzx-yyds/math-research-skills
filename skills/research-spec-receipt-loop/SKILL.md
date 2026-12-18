@@ -88,4 +88,4 @@ Header: obligation ID, bound Spec version, run ID, execution dispatch_id & input
 4. [Handback] Strongest defensible manuscript claim per item & its evidence category; minimal targeted revision + re-check condition for Role A (or "No revision needed; ready for controller acceptance"); returned paths, versions & hashes; proposed next owner and any required user/prover decision. (No write transfer or independent review by sign-off.)
 ```
 
-For full evidence categories, incremental lock rules, and Phase 5 / post-draft handoff details, read [references/workflow-rules.md](./references/workflow-rules.md).
+For full evidence categories, incremental lock rules, and Stage 2 / post-draft handoff details, read [references/workflow-rules.md](./references/workflow-rules.md).
