@@ -15,7 +15,7 @@
 
 ---
 
-## 包含的 21 个独立可复用 Skill
+## 包含的 22 个独立可复用 Skill
 
 Skill 不授予工具、文件或派发权限。承重定理的外部证明工具在通用流程中可选；适用的本地规则若要求指定工具或更严格的隔离、次数限制，须遵守，不可用时停报受影响项。
 
@@ -35,6 +35,7 @@ Skill 不授予工具、文件或派发权限。承重定理的外部证明工�
 | [`skills/mathlib-lookup`](./skills/mathlib-lookup/SKILL.md) | Lean 检索 | **Mathlib 4 五步引理检索协议**：项目 grep → 本地 Mathlib grep → Loogle → LeanSearch → `exact?`/`apply?` + 强制 `#check` 签名与隐含前提核对 | — |
 | [`skills/mathlib-pr-preparation`](./skills/mathlib-pr-preparation/SKILL.md) | Mathlib4 贡献准备 | 核对上游政策和模板，查重并判断是否值得提交，整理接口与构建清单；不代写评论、不推送或开 PR | 候选来源和许可、角色与模型档位、轮次和停点、权限与构建预算 |
 | [`skills/teaching-notes`](./skills/teaching-notes/SKILL.md) | 教案与讲义 | **数学与理工科教案/讲义编写与审核**：按概念依赖排序，融合通俗说明、符号出处、验算手算例、完整推导与自检题，清零自造词与工作记录痕迹（支持编写 / 只读审核双模式） | 学习对象、学科教学标准、模式（编写/只读审核）及可选独立审核模型 |
+| [`skills/seminar-deep-questioning`](./skills/seminar-deep-questioning/SKILL.md) | 精读与讨论班提问 | **数学精读与讨论班深度提问**：提炼八类追问维度（主线递进、符号与变量角色、定义/假设/推论身份与动机、零跳步依赖与定理对位、边界与反驳测试、原文溯源与防自造词、直观类比对位、问懂回写闭环），支持快问快答、讲前追问压测与提问卡三模式 | 讲前整节压测或委派独立审阅时确认底本范围与可选模型/档位；单次快问快答或只取提问卡免问 |
 | [`skills/singular-perturbation-checklist`](./skills/singular-perturbation-checklist/SKILL.md) | PDE / ODE 专题 | **奇异摄动问题核查清单**（SP-01 至 SP-12）：小参数位置、层尺度、传输条件、一致误差及同一解的稳定性 | — |
 | [`skills/asymptotic-expansion`](./skills/asymptotic-expansion/SKILL.md) | 奇异摄动专题 | 一维定常标量边值问题的层尺度、内外递推、逐阶匹配与复合近似；分开报告形式展开、残量与解误差 | 原方程、数据与参数范围、解支、截断阶和目标范数 |
 | [`skills/singular-perturbation-barriers`](./skills/singular-perturbation-barriers/SKILL.md) | PDE 专题 | 一维奇异摄动 Dirichlet 问题的上下解构造、折点和通量条件；区分带内存在与给定解的一致误差估计 | 要构造带内解，还是估计给定解？ |
@@ -77,6 +78,7 @@ done
 - [有限窗正下界](./skills/time-window-residuals/examples/heat.md)：在共振与非共振热模态上精确扣除截断代价。
 - [热方程的跟踪初值](./skills/semigroup-exponential-tracking/examples/phase.md)：晚时代表为什么未必能回传到初始时刻？
 - [难题探索提问卡](./skills/explore-hard-problems/cheatsheet.md)：从有限时间有界到全时间统一估计，比较延长检验与寻找统一递推界的用途。
+- [讨论班深度提问卡](./skills/seminar-deep-questioning/cheatsheet.md)：双底本快问快答与讲前压测提示词、14 种情境追问路由表，以及围绕有限维投影截断的六步连环追问范例。
 
 - [匹配渐近展开](./skills/asymptotic-expansion/examples/matched.md)：双端层、右端层与固定界面层。手算精确误差，脚本抽查有限样点并检测错误方向。
 - [数学论文改写](./skills/math-paper-writing/examples/residual.md)：按文末步骤复算等号例，核对二阶误差所需的附加条件。写作自查不是独立审稿。
