@@ -15,7 +15,7 @@
 
 ---
 
-## 包含的 22 个独立可复用 Skill
+## 包含的 23 个独立可复用 Skill
 
 Skill 不授予工具、文件或派发权限。承重定理的外部证明工具在通用流程中可选；适用的本地规则若要求指定工具或更严格的隔离、次数限制，须遵守，不可用时停报受影响项。
 
@@ -28,6 +28,7 @@ Skill 不授予工具、文件或派发权限。承重定理的外部证明工�
 | [`skills/explore-hard-problems`](./skills/explore-hard-problems/SKILL.md) | 难题探索复盘 | 对照一般原题评估已有尝试、分析失败或决定是否换路；也可按明确要求提供提问卡。开始自由探索时不自动加载 | 复盘时确认原题与不可改条件、复盘范围、模型与推理档位、轮次上限与停止条件；只取提问卡时免问 |
 | [`skills/research-spec-receipt-loop`](./skills/research-spec-receipt-loop/SKILL.md) | 科研规划与执行 | **方案工程书（Spec）↔ 事前风险拆解与执行回执（Receipt）双环**：自由探索默认不启动。目标冻结后、完整初稿及证据冻结前，只有高代价决定可检验、满足三项条件且获当次授权时，才启动两闸预审与单写手交接（纯理论 / 混合计算） | 角色 A / B 的模型与档位、往返上限 `L`、写权与停止条件 |
 | [`skills/math-paper-writing`](./skills/math-paper-writing/SKILL.md) | 数学论文正文写作 | 从已有证据起草或改写中文标题、摘要、引言与定理证明，区分已证结论、形式推导与有限观察；不补证关键定理，不代替独立审稿 | 读者、稿件和证据版本、可改范围、模型与档位、往返上限 |
+| [`skills/math-paper-polishing`](./skills/math-paper-polishing/SKILL.md) | 数学论文润色与管控 | **数学论文去 AI 味、去防御性表述与交付前语言润色**：支持单段就地润色、两轮只读对抗质询加独立副本单次写权润色，附行间公式/标签/行内数学不变式复核与小数前导零清洗脚本 | 整稿委派模式确认底本与白名单 `.tex`、目标期刊、角色与模型/档位、质询轮数与停点；单段润色或纯脚本复核免问 |
 | [`skills/math-paper-independent-review`](./skills/math-paper-independent-review/SKILL.md) | 数学论文独立审核 | **数学论文独立复核与终版封板（Stages 0–4）**：并行零剧透盲审、先列核心清单后对读源码裁定出 4 档指令单（仅实质分歧触发第三方盲审）、`N` 轮改后盲验，以及常驻 Stage 4 术语前人文献出处实证与去防御性语言清零 | 三角色槽位精确模型与档位（`R1/R2`、3A、`Arb`、`W`）、首轮单/双盲审、改后轮数 `N`、早停规则与标准运行包一次明认 |
 | [`skills/lean-formalization-independent-audit`](./skills/lean-formalization-independent-audit/SKILL.md) | Lean 审核 | **Lean 4 分轨独立审核**：作者四门自检不代替独立审核；轨道 A 检查清单与依赖、隔离冷编译与形式规格实质、独立消费探针；轨道 B 对照原问题核实方向与反例。分轨裁定，未跑记 `NOT_RUN` | 轨道 A（代码三门）与轨道 B（方向/反例）模型与档位、目标快照与锁定工具链 |
 | [`skills/lean-external-validation`](./skills/lean-external-validation/SKILL.md) | Lean 仓外验证 | 先冻结原题，再用独立下游项目检验公开接口；区分已知回归、留出题与库内审核 | 验收目标、角色与模型档位、轮数及停止条件、权限与构建预算、是否盲测 |
@@ -82,6 +83,7 @@ done
 
 - [匹配渐近展开](./skills/asymptotic-expansion/examples/matched.md)：双端层、右端层与固定界面层。手算精确误差，脚本抽查有限样点并检测错误方向。
 - [数学论文改写](./skills/math-paper-writing/examples/residual.md)：按文末步骤复算等号例，核对二阶误差所需的附加条件。写作自查不是独立审稿。
+- [数学论文去 AI 味与去防御润色模式库](./skills/math-paper-polishing/references/anti-ai-and-defensive-patterns.md)及[质询与交接模板](./skills/math-paper-polishing/references/interrogation-and-handoff-templates.md)：常见病灶前后对照、防御性表述留/拦矩阵、两轮只读质询与副本交接模板，以及[不变式复核脚本](./skills/math-paper-polishing/scripts/verify_polish_invariants.py)与[小数前导零清洗脚本](./skills/math-paper-polishing/scripts/normalize_decimals.py)。
 - [Mathlib4 查重](./skills/mathlib-pr-preparation/examples/duplicate.md)：按例中只读命令核对 `Nat.Prime.odd_of_ne_two` 和讨论记录，复用现有声明，不提交别名。使用前重查[官方依据](./skills/mathlib-pr-preparation/references/upstream.md)。
 - [上下解手算例](./skills/singular-perturbation-barriers/examples/dirichlet.md)：两端层误差、小残量但误差不小的反例，以及通量跳量修正。
 - [固定界面算例](./skills/pde-transmission-problems/examples/jump.md)：中点夹逼、非对称区间与错误通量方向。
